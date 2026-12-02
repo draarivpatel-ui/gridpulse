@@ -1,6 +1,6 @@
 # GridPulse
 
-Live app: https://aariv.me/gridpulse/
+Live app: https://aariv.xyz/gridpulse/
 Source code: https://github.com/draarivpatel-ui/gridpulse
 
 GridPulse models household breaker-level electricity demand and battery backup
