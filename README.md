@@ -1,7 +1,8 @@
 # GridPulse
 
-Live app: https://aariv.xyz/gridpulse/
-Source code: https://github.com/draarivpatel-ui/gridpulse
+**[Open the live demo](https://aariv.xyz/gridpulse/)** | [View the dashboard screenshot](img/dashboard-screenshot.png) | [Source code](https://github.com/draarivpatel-ui/gridpulse)
+
+![GridPulse dashboard screenshot showing the 24-hour demand curve, breaker directory and scenario telemetry.](img/dashboard-screenshot.png)
 
 GridPulse models household breaker-level electricity demand and battery backup
 runtime during Texas (ERCOT) grid emergencies. Instead of guessing which
