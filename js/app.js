@@ -1,7 +1,8 @@
 import {
   createInitialAppState,
   applyAppAction,
-  buildUiViewState
+  buildUiViewState,
+  simulateHouseholdGridPulse
 } from './gridpulse-engine.js';
 import {
   marginalCircuitContributions,
@@ -70,6 +71,44 @@ function signed(value, digits, unit) {
 
 function toneFor(value) {
   return value > 0 ? 'positive' : value < 0 ? 'negative' : '';
+}
+
+function judgeDemoMarkup(baselineMetrics, optimizedMetrics, plan) {
+  const peakKwhShifted = baselineMetrics.baselinePeakKwh - optimizedMetrics.optimizedPeakKwh;
+  return '<p class="judge-demo-kicker">Live verdict</p>' +
+    '<p class="judge-demo-headline">' + peakKwhShifted.toFixed(2) + ' kWh moved out of the peak window.</p>' +
+    '<dl class="judge-demo-metrics">' +
+    '<div><dt>Peak kWh shifted</dt><dd>' + peakKwhShifted.toFixed(2) + ' kWh</dd></div>' +
+    '<div><dt>CO2e avoided</dt><dd>' + optimizedMetrics.dailyCarbonAvoidedKg.toFixed(2) + ' kg</dd></div>' +
+    '<div><dt>Cost saved</dt><dd>$' + optimizedMetrics.dailySavingsUsd.toFixed(2) + ' per day</dd></div>' +
+    '<div><dt>Peak demand cut</dt><dd>' + optimizedMetrics.peakKwReduction.toFixed(2) + ' kW</dd></div>' +
+    '</dl>' +
+    '<p class="judge-demo-copy">The optimizer applies ' + plan.steps.length + ' deterministic moves across flexible circuits while critical loads stay energized. The live oscilloscope, telemetry rail and advisor now show this exact shifted schedule.</p>';
+}
+
+function runJudgeDemo() {
+  let demoState = applyAppAction(createInitialAppState(), {
+    type: 'SELECT_SCENARIO',
+    scenarioId: 'ercot-summer-peak'
+  });
+  demoState = applyAppAction(demoState, { type: 'RESET_BASELINE' });
+  const baselineMetrics = simulateHouseholdGridPulse(demoState).metrics;
+
+  const comfortInput = document.getElementById('comfort-weight');
+  if (comfortInput) comfortInput.value = '2';
+  const stepsInput = document.getElementById('plan-steps');
+  if (stepsInput) stepsInput.value = '4';
+
+  const plan = optimizeSchedule(demoState, { weights: { comfort: 2 }, maxSteps: 4 });
+  currentState = { ...demoState, circuitStates: { ...plan.optimized.circuitStates } };
+  renderApp();
+
+  const optimizedMetrics = simulateHouseholdGridPulse(currentState).metrics;
+  const card = document.getElementById('judge-demo-card');
+  if (card) {
+    card.innerHTML = judgeDemoMarkup(baselineMetrics, optimizedMetrics, plan);
+    card.setAttribute('data-state', 'complete');
+  }
 }
 
 function renderAdvisor() {
@@ -538,6 +577,11 @@ function bindEvents() {
       'toggle-breaker': { type: 'TOGGLE_BREAKER', circuitId },
       'toggle-shift': { type: 'TOGGLE_SHIFT', circuitId }
     };
+
+    if (Object.is(actionName, 'run-judge-demo')) {
+      runJudgeDemo();
+      return;
+    }
 
     if (Object.is(actionName, 'print-schedule')) {
       window.print();

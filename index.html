@@ -84,6 +84,7 @@
         <h2 id="console-headline" class="console-display-title">
           Explore household load shifts in a <em class="editorial-serif">simulated Texas grid</em>.
         </h2>
+        <p class="problem-framing">Peak-demand emergencies punish unchecked household circuits before the resident can see the cost or carbon impact.</p>
         <p id="scenario-summary" class="brief-lead">
           Stagnant high-pressure heat dome pushes afternoon ambient temperatures to 104°F while thermal generation derates and evening AC load spikes across ERCOT.
         </p>
@@ -146,6 +147,13 @@
         </dl>
 
         <div class="master-relay-deck">
+          <button type="button" class="primary-actuator-btn judge-demo-actuator" data-action="run-judge-demo" id="judge-demo-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 3v18" />
+              <path d="M5 5h13l-2.5 4L18 13H5" />
+            </svg>
+            <span>Run 30s Judge Demo</span>
+          </button>
           <button type="button" class="primary-actuator-btn" data-action="auto-optimize" id="auto-optimize-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
@@ -160,6 +168,11 @@
               <span>Restore Unshifted Baseline</span>
             </button>
           </div>
+        </div>
+
+        <div class="judge-demo-card" id="judge-demo-card" aria-live="polite">
+          <p class="judge-demo-kicker">Judge demo ready</p>
+          <p class="judge-demo-copy">One click restores the August peak emergency, applies the deterministic optimizer, and compares baseline with shifted demand.</p>
         </div>
       </aside>
     </section>

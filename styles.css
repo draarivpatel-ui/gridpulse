@@ -297,6 +297,15 @@ body {
   padding-right: 0.08em;
 }
 
+.problem-framing {
+  margin: 0 0 0.8rem;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--ink);
+  max-width: 58ch;
+}
+
 .brief-lead {
   margin: 0 0 1rem;
   font-size: 1rem;
@@ -482,6 +491,78 @@ body {
 
 .sub-actuator-btn:hover {
   background-color: var(--panel-deep);
+}
+
+.judge-demo-actuator {
+  background-color: var(--ink);
+  border-color: var(--emerald);
+}
+
+.judge-demo-actuator:hover {
+  background-color: var(--emerald);
+}
+
+.judge-demo-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+}
+
+.judge-demo-card[data-state="complete"] {
+  border-color: var(--emerald);
+  background-color: var(--emerald-wash);
+}
+
+.judge-demo-kicker {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.judge-demo-headline {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.judge-demo-copy {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.judge-demo-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 0.65rem;
+}
+
+.judge-demo-metrics div {
+  min-width: 0;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.45rem 0.6rem;
+}
+
+.judge-demo-metrics dt {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.judge-demo-metrics dd {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 /* 4-Channel Telemetry Readout Rail (Asymmetrical Columns) */

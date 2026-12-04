@@ -8,6 +8,8 @@ Grid emergencies ask households to reduce demand, but the advice is usually abst
 
 GridPulse is an offline browser simulator for household breaker-level demand during four illustrative ERCOT grid conditions. It lets the reader toggle and time-shift 8 residential circuits, compares the baseline and shifted 24-hour demand curves, and shows peak demand, bill, carbon and battery endurance inside the model.
 
+The hero now states the peak-demand problem in one sentence and includes a 1-click Run 30s Judge Demo button. The demo restores the August emergency baseline, runs the deterministic load-shifting optimizer with four legal moves, applies the winning schedule to the live oscilloscope, and presents a verdict card with exact peak kWh shifted, kg CO2e avoided, daily cost saved and peak demand reduction.
+
 A Load-Shift Advisor scores every legal one-step move with the same simulator, then builds a deterministic greedy plan under a move budget and an explicit comfort weight. The Policy and Outage-Survival Lab compares 5 policies across all 4 grid conditions, sweeps LFP battery capacity, exports a SHA-256 stamped brief, restores state through a strict `#gp=` bookmark and runs self-tests in the page.
 
 ## How we built it
